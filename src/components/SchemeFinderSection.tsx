@@ -61,13 +61,21 @@ export function SchemeFinderSection({ language }: SchemeFinderSectionProps) {
 
       if (!response.ok || !data?.ok) {
         setResult(null);
+        const fallbackMsg =
+          response.status === 504
+            ? language === 'hi'
+              ? 'सर्वर से उत्तर आने में समय सीमा समाप्त हो गई। कृपया पुनः प्रयास करें।'
+              : 'Request timed out on the server. Please try again.'
+            : response.status === 404
+            ? language === 'hi'
+              ? 'बैकएंड API (/api/gemini) नहीं मिला। कृपया Netlify पर netlify.toml और functions की जांच करें।'
+              : 'Backend API (/api/gemini) not found. Please check your Netlify deployment.'
+            : language === 'hi'
+            ? 'योजनाओं की जानकारी लोड नहीं हो सकी। कृपया पुनः प्रयास करें।'
+            : 'Unable to load government schemes right now. Please try again.';
         setError({
-          errorCode: data?.errorCode,
-          message:
-            data?.message ||
-            (language === 'hi'
-              ? 'योजनाओं की जानकारी लोड नहीं हो सकी। कृपया पुनः प्रयास करें।'
-              : 'Unable to load government schemes right now. Please try again.'),
+          errorCode: data?.errorCode || `HTTP_${response.status}`,
+          message: data?.message || fallbackMsg,
         });
         return;
       }

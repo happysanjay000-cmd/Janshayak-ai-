@@ -1,6 +1,12 @@
 export type Language = 'hi' | 'en';
 
-export type NavSection = 'home' | 'scam-checker' | 'scheme-finder' | 'cyber-safety' | 'about';
+export type NavSection =
+  | 'home'
+  | 'scam-checker'
+  | 'sarkari-board'
+  | 'scheme-finder'
+  | 'cyber-safety'
+  | 'about';
 
 export type ScamInputType = 'sms' | 'whatsapp' | 'link' | 'email';
 
@@ -62,6 +68,36 @@ export interface SchemeSearchResult {
   schemes: GovernmentScheme[];
   generalGuidance: string;
   portalDisclaimer: string;
+  usedSearchGrounding: boolean;
+  groundingSources: GroundingSource[];
+  checkedAt: string;
+}
+
+export type SarkariCategory = 'schemes' | 'admit-cards' | 'jobs' | 'results';
+
+export interface SarkariBoardEntry {
+  id: string;
+  category: SarkariCategory;
+  title: Record<Language, string>;
+  subtitle: Record<Language, string>;
+  domainLabel: string;
+  officialUrl: string;
+  searchQuery: string;
+}
+
+export interface SarkariUpdateItem {
+  title: string;
+  category: string;
+  authority: string;
+  summary: string;
+  officialUrl: string;
+  isOfficialGovDomain: boolean;
+  statusNote: string;
+}
+
+export interface SarkariUpdatesResult {
+  items: SarkariUpdateItem[];
+  advisory: string;
   usedSearchGrounding: boolean;
   groundingSources: GroundingSource[];
   checkedAt: string;

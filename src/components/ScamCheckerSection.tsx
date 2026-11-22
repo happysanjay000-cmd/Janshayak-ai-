@@ -80,13 +80,21 @@ export function ScamCheckerSection({ language }: ScamCheckerSectionProps) {
 
       if (!response.ok || !data?.ok) {
         setResult(null);
+        const fallbackMsg =
+          response.status === 504
+            ? language === 'hi'
+              ? 'सर्वर से उत्तर आने में समय सीमा समाप्त हो गई। कृपया पुनः प्रयास करें।'
+              : 'Request timed out on the server. Please try again.'
+            : response.status === 404
+            ? language === 'hi'
+              ? 'बैकएंड API (/api/gemini) नहीं मिला। कृपया Netlify पर netlify.toml और functions की जांच करें।'
+              : 'Backend API (/api/gemini) not found. Please check your Netlify deployment.'
+            : language === 'hi'
+            ? 'अभी AI विश्लेषण पूरा नहीं हो सका। कृपया कुछ देर बाद प्रयास करें।'
+            : 'Unable to complete AI analysis right now. Please try again shortly.';
         setError({
-          errorCode: data?.errorCode,
-          message:
-            data?.message ||
-            (language === 'hi'
-              ? 'अभी AI विश्लेषण पूरा नहीं हो सका। कृपया कुछ देर बाद प्रयास करें।'
-              : 'Unable to complete AI analysis right now. Please try again shortly.'),
+          errorCode: data?.errorCode || `HTTP_${response.status}`,
+          message: data?.message || fallbackMsg,
         });
         return;
       }

@@ -96,6 +96,13 @@ export function AboutAndFooter({ language, onNavigate }: AboutAndFooterProps) {
               </button>
               <button
                 type="button"
+                onClick={() => onNavigate('sarkari-board')}
+                className="text-slate-200 hover:text-white transition-colors cursor-pointer"
+              >
+                {copy.nav.sarkariBoard}
+              </button>
+              <button
+                type="button"
                 onClick={() => onNavigate('scheme-finder')}
                 className="text-slate-200 hover:text-white transition-colors cursor-pointer"
               >

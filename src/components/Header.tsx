@@ -17,9 +17,9 @@ export function Header({ language, onToggleLanguage, activeSection, onNavigate }
   const navItems: Array<{ id: NavSection; label: string }> = [
     { id: 'home', label: copy.nav.home },
     { id: 'scam-checker', label: copy.nav.scamChecker },
+    { id: 'sarkari-board', label: copy.nav.sarkariBoard },
     { id: 'scheme-finder', label: copy.nav.schemeFinder },
     { id: 'cyber-safety', label: copy.nav.cyberSafety },
-    { id: 'about', label: copy.nav.about },
   ];
 
   const handleNavClick = (section: NavSection) => {

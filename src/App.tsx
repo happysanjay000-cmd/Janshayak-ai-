@@ -3,6 +3,7 @@ import type { Language, NavSection } from './types';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { ScamCheckerSection } from './components/ScamCheckerSection';
+import { SarkariBoardSection } from './components/SarkariBoardSection';
 import { SchemeFinderSection } from './components/SchemeFinderSection';
 import { CyberSafetySection } from './components/CyberSafetySection';
 import { AboutAndFooter } from './components/AboutAndFooter';
@@ -39,6 +40,7 @@ export default function App() {
       <main className="flex-1">
         <HeroSection language={language} onNavigate={handleNavigate} />
         <ScamCheckerSection language={language} />
+        <SarkariBoardSection language={language} />
         <SchemeFinderSection language={language} />
         <CyberSafetySection language={language} />
       </main>

@@ -22,10 +22,14 @@ JanSahayak AI helps Indian citizens:
 jansahayak-ai/
 ├── index.html                  # HTML5 entry with bilingual fonts & metadata
 ├── package.json                # Dependencies and build/start scripts
+├── netlify.toml                # Netlify build, functions & /api/gemini rewrite
 ├── vercel.json                 # Vercel rewrite rules for Vite + /api/gemini
 ├── server.ts                   # Express server for local dev & Node hosting
 ├── api/
 │   └── gemini.js               # Vercel Serverless Function (POST /api/gemini)
+├── netlify/
+│   └── functions/
+│       └── gemini.js           # Netlify Function adapter for POST /api/gemini
 ├── src/
 │   ├── App.tsx                 # Root application layout & language switcher
 │   ├── index.css               # Tailwind CSS v4 theme configuration
@@ -84,6 +88,21 @@ Open `http://localhost:3000` in your browser.
    git remote add origin https://github.com/<your-username>/jansahayak-ai.git
    git push -u origin main
    ```
+
+---
+
+## Deploying to Netlify
+
+1. Go to [app.netlify.com](https://app.netlify.com) and sign in with GitHub.
+2. Click **Add new site → Import an existing project → GitHub** and select your `jansahayak-ai` repository.
+3. Netlify will automatically read `netlify.toml`:
+   - **Build command:** `npm run build`
+   - **Publish directory:** `dist`
+   - **Functions directory:** `netlify/functions`
+4. Open **Site configuration → Environment variables → Add a variable** and add:
+   - **Key:** `GEMINI_API_KEY`
+   - **Value:** Your Gemini API key
+5. Click **Deploy site**. Your frontend and `POST /api/gemini` serverless endpoint will both go live automatically.
 
 ---
 
